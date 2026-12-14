@@ -1,5 +1,30 @@
 # Changelog — G-BAS-001
 
+## G-BAS-001 — rev E (shared skeleton + idle/walk for both)
+Date: 2026-12-14
+
+Changed
+- **Both fighters now share ONE in-house 19-bone skeleton**, rigged by the same
+  Blender pipeline (`build_fighter.py`). Crimson moved off the Mixamo rig onto
+  the shared skeleton so a single animation set drives both fighters — the basis
+  a fighting game needs.
+- Each fighter now carries **two shared clips: `idle` and `walk`** (rotation-only,
+  so the same animation applies regardless of each fighter's proportions).
+
+Verified
+- Run in **Godot 4.3**: both fighters load rigged and **both play the idle** —
+  sampled frames show Justice ~2,850 and Crimson ~2,360 changed pixels (both
+  deform). Walk cycle sanity-checked in Blender (clean alternating stride). No
+  script/runtime errors.
+
+Honest status
+- The shared skeleton is a **custom layout** (not Mixamo's). That's fine and even
+  preferable here — one rig, one animation set, authored and verified in-house.
+- Weights remain good for idle/walk/moderate motion; **hard combat poses stretch**
+  at shoulders/cloth — a weight-paint polish pass later.
+- `walk` is in-place (no root motion) — locomotion wiring comes with movement
+  input (G-BAS-002).
+
 ## G-BAS-001 — rev D (rigging: Justice, in-house)
 Date: 2026-12-14
 
