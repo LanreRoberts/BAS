@@ -7,10 +7,11 @@ extends Node3D
 ## a hand-authored node tree. Combat, AI, and animation are intentionally absent
 ## (out of scope for this build).
 
-# Fighter A: the Battleworn Sentinel mesh matches the Justice Hale reference art
-# (star-spangled scarf, eagle insignia) — identity confirmed by visual match.
-const FIGHTER_A_GLB := "res://assets/characters/battleworn.glb"
+# Fighter A: Justice Hale. RIGGED in-house (19-bone skeleton) with a looping
+# idle animation. (Mixamo could not auto-rig this mesh; rigged with Blender.)
+const FIGHTER_A_GLB := "res://assets/characters/justice_rigged.glb"
 const FIGHTER_A_NAME := "JUSTICE HALE"
+const FIGHTER_A_RIGGED := true
 # Fighter B: the Crimson Sentinel mesh does NOT match any supplied named-fighter
 # reference. It is used here as an unassigned benchmark opponent, NOT as canon.
 # RIGGED version (Mixamo auto-rig -> glTF): has a 28-bone skeleton. Plays an
@@ -25,7 +26,7 @@ const TARGET_HEIGHT := 1.85  # metres, for consistent scale across both meshes
 
 var _camera: FightingCamera2p5D
 var _hud: BenchmarkHUD
-var _fighter_a: FighterStatic
+var _fighter_a: Node3D
 var _fighter_b: Node3D
 
 
@@ -47,14 +48,26 @@ func _build_environment() -> void:
 
 
 func _spawn_fighters() -> void:
-	_fighter_a = FighterStatic.new()
-	_fighter_a.name = "Fighter_A"
-	_fighter_a.glb_path = FIGHTER_A_GLB
-	_fighter_a.display_name = FIGHTER_A_NAME
-	_fighter_a.target_height = TARGET_HEIGHT
-	_fighter_a.stand_position = Vector3(-FIGHTER_SEPARATION * 0.5, 0.0, 0.0)
-	_fighter_a.face_sign = 1.0   # faces +X (toward opponent on the right)
-	add_child(_fighter_a)
+	if FIGHTER_A_RIGGED:
+		var ra := RiggedFighter.new()
+		ra.name = "Fighter_A"
+		ra.glb_path = FIGHTER_A_GLB
+		ra.display_name = FIGHTER_A_NAME
+		ra.target_height = TARGET_HEIGHT
+		ra.stand_position = Vector3(-FIGHTER_SEPARATION * 0.5, 0.0, 0.0)
+		ra.face_sign = 1.0
+		add_child(ra)
+		_fighter_a = ra
+	else:
+		var sa := FighterStatic.new()
+		sa.name = "Fighter_A"
+		sa.glb_path = FIGHTER_A_GLB
+		sa.display_name = FIGHTER_A_NAME
+		sa.target_height = TARGET_HEIGHT
+		sa.stand_position = Vector3(-FIGHTER_SEPARATION * 0.5, 0.0, 0.0)
+		sa.face_sign = 1.0
+		add_child(sa)
+		_fighter_a = sa
 
 	if FIGHTER_B_RIGGED:
 		var rb := RiggedFighter.new()

@@ -1,5 +1,33 @@
 # Changelog — G-BAS-001
 
+## G-BAS-001 — rev D (rigging: Justice, in-house)
+Date: 2026-12-14
+
+Added
+- **Justice Hale is now RIGGED and has a looping idle animation.** Mixamo could
+  not auto-rig his mesh (shard-heavy geometry + bulky gear + neck scarf defeat
+  its auto-skinner). Rigged instead with **headless Blender inside the build
+  pipeline**: a 19-bone skeleton auto-placed from the mesh, custom distance-based
+  skin weights, and a hand-authored breathing idle. Bundled as
+  `assets/characters/justice_rigged.glb`; Fighter A now uses `RiggedFighter`.
+
+Verified
+- Run in **Godot 4.3** (Compatibility renderer, virtual display): Justice loads
+  rigged, and the idle animation **actually plays** — two frames sampled ~1.6s
+  apart differ by ~2,860 pixels (the mesh deforms frame to frame). Both fighters
+  stand grounded and facing; no script/runtime errors.
+
+Honest status
+- Justice's rig uses a **custom skeleton** (Hips/Spine/Chest/arms/legs), NOT the
+  Mixamo bone layout Crimson uses. The two fighters therefore don't yet share an
+  animation set — unifying skeletons (or retargeting) is a later task before
+  shared combat moves.
+- Weights are good for idle and moderate motion; **extreme combat poses may
+  stretch** at the shoulders and on the cloth (cape/scarf). Fine for the
+  benchmark; a weight-painting polish pass improves it later.
+- **Crimson still needs its animation clip** (its rigged file is bind-pose only).
+  Send an Idle/Walk from Mixamo "With Skin" and it animates too.
+
 ## G-BAS-001 — rev C (rigging: Crimson)
 Date: 2026-12-14
 
