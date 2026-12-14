@@ -1,5 +1,31 @@
 # Changelog — G-BAS-001
 
+## G-BAS-001 — rev C (rigging: Crimson)
+Date: 2026-12-14
+
+Added
+- **Crimson Sentinel is now RIGGED.** Mixamo auto-rig (28-bone humanoid
+  skeleton, skinned) converted FBX → glTF and bundled as
+  `assets/characters/crimson_rigged.glb`.
+- `src/characters/RiggedFighter.gd` — loads a rigged glTF, auto-scales/grounds/
+  faces like the static fighter, finds the `AnimationPlayer`, and loops an
+  animation clip if one exists (prefers a clip whose name contains "idle").
+- `BenchmarkRoot` now spawns Fighter B via `RiggedFighter` (`FIGHTER_B_RIGGED`).
+
+Verified
+- Imported and run in **Godot 4.3** (Compatibility renderer, virtual display):
+  the rigged fighter loads with its skeleton, the AnimationPlayer runs, both
+  fighters stand grounded and facing off, no script/runtime errors. Proof frame
+  included.
+
+Honest status
+- The supplied Mixamo file is the **rigged character in a single resting pose —
+  it contains NO animation clip** (one keyframe). So Crimson currently holds his
+  rigged pose; he does not yet move. Drop in an Idle/Walk clip and he animates.
+- **Justice Hale is still static** (not yet rigged).
+- Loose cloth (Crimson's cape/sash) is weighted to the torso and will move
+  stiffly once animated — expected from auto-rigging.
+
 ## G-BAS-001 — rev B hotfix 2 (black-screen fix)
 Date: 2026-12-14
 

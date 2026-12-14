@@ -13,8 +13,11 @@ const FIGHTER_A_GLB := "res://assets/characters/battleworn.glb"
 const FIGHTER_A_NAME := "JUSTICE HALE"
 # Fighter B: the Crimson Sentinel mesh does NOT match any supplied named-fighter
 # reference. It is used here as an unassigned benchmark opponent, NOT as canon.
-const FIGHTER_B_GLB := "res://assets/characters/crimson.glb"
+# RIGGED version (Mixamo auto-rig -> glTF): has a 28-bone skeleton. Plays an
+# animation clip if the file contains one; otherwise holds its rigged pose.
+const FIGHTER_B_GLB := "res://assets/characters/crimson_rigged.glb"
 const FIGHTER_B_NAME := "CRIMSON SENTINEL"
+const FIGHTER_B_RIGGED := true
 
 # Fighters stand apart on the X axis; the camera looks along -Z (side view).
 const FIGHTER_SEPARATION := 2.4
@@ -23,7 +26,7 @@ const TARGET_HEIGHT := 1.85  # metres, for consistent scale across both meshes
 var _camera: FightingCamera2p5D
 var _hud: BenchmarkHUD
 var _fighter_a: FighterStatic
-var _fighter_b: FighterStatic
+var _fighter_b: Node3D
 
 
 func _ready() -> void:
@@ -53,14 +56,26 @@ func _spawn_fighters() -> void:
 	_fighter_a.face_sign = 1.0   # faces +X (toward opponent on the right)
 	add_child(_fighter_a)
 
-	_fighter_b = FighterStatic.new()
-	_fighter_b.name = "Fighter_B"
-	_fighter_b.glb_path = FIGHTER_B_GLB
-	_fighter_b.display_name = FIGHTER_B_NAME
-	_fighter_b.target_height = TARGET_HEIGHT
-	_fighter_b.stand_position = Vector3(FIGHTER_SEPARATION * 0.5, 0.0, 0.0)
-	_fighter_b.face_sign = -1.0  # faces -X (toward opponent on the left)
-	add_child(_fighter_b)
+	if FIGHTER_B_RIGGED:
+		var rb := RiggedFighter.new()
+		rb.name = "Fighter_B"
+		rb.glb_path = FIGHTER_B_GLB
+		rb.display_name = FIGHTER_B_NAME
+		rb.target_height = TARGET_HEIGHT
+		rb.stand_position = Vector3(FIGHTER_SEPARATION * 0.5, 0.0, 0.0)
+		rb.face_sign = -1.0
+		add_child(rb)
+		_fighter_b = rb
+	else:
+		var sb := FighterStatic.new()
+		sb.name = "Fighter_B"
+		sb.glb_path = FIGHTER_B_GLB
+		sb.display_name = FIGHTER_B_NAME
+		sb.target_height = TARGET_HEIGHT
+		sb.stand_position = Vector3(FIGHTER_SEPARATION * 0.5, 0.0, 0.0)
+		sb.face_sign = -1.0
+		add_child(sb)
+		_fighter_b = sb
 
 
 func _build_camera() -> void:
